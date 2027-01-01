@@ -1,0 +1,26 @@
+# Weekly version updates for the workflow actions and the Go modules.
+#
+# Pull requests are rebase-merged, so Dependabot's commit subject lands on main
+# as written and must follow the commit rules in CLAUDE.md. The explicit
+# `build` prefix gives "build: bump <name> from <old> to <new>"; Dependabot
+# adds the colon. Without a prefix it guesses a style from recent commits.
+# `include: scope` is left out to keep long action and module names within the
+# 72-character subject limit.
+version: 2
+updates:
+  # Actions in .github/workflows, which "/" stands for in this ecosystem. They
+  # are pinned by SHA; Dependabot updates the SHA and the version comment.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+
+  # Direct dependencies in go.mod.
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build

@@ -459,6 +459,15 @@ the end-to-end harness needs Docker.
 | `make integration-docker` | The same probes in `alpine:3.23` with dnsmasq 2.91, the production release and version and the supported minimums; use this on macOS |
 | `make e2e` | Real external-dns v0.24.0 against the service beside dnsmasq 2.91, with a throwaway Kubernetes API for it to read Ingresses from; needs Docker |
 
+### Dependency updates
+
+Workflow actions are pinned to a full commit SHA, with the release in a
+trailing comment. Dependabot (`.github/dependabot.yml`) checks the actions and
+the Go modules weekly and opens one pull request per update, titled
+`build: bump <name> from <old> to <new>`. It updates an action's SHA and
+comment together. The golangci-lint and actionlint versions in the `Makefile`
+are not covered; update those by hand.
+
 ## Releasing
 
 Releases come from Conventional Commits on `main`, through
