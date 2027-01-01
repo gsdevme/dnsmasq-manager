@@ -49,9 +49,9 @@ jobs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
-      # A third-party action holding a write token, so it is pinned to a
-      # commit rather than a tag that can be moved. Update the SHA and the
-      # version comment together.
+      # Every action is pinned to a commit rather than a tag that can be
+      # moved; it matters most here, where a third-party action holds a write
+      # token. Dependabot updates the SHA and the version comment together.
       - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
         id: release
         with:
@@ -76,13 +76,13 @@ jobs:
       # Upload assets to the release and publish it.
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # Build exactly what was tagged, not whatever main has moved to.
           # The tag exists while the release is still a draft only because
           # force-tag-creation is set in release-please-config.json.
           ref: ${{ needs.release-please.outputs.tag_name }}
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
           # This job holds a write token, so it does not restore a cache that
